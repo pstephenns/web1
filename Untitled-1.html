@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DO IT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b81;
+            --secondary-color: #6bb9ff;
+            --text-color: #333;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.6;
+            background-image: url(5cc62daac38ffbbdbcae27e7bbf84409.jpg);
+            height: 8cm;
+            background-size: cover;
+            background-position: center;
+        }
+        header {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3, h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .search-container {
+            margin: 20px auto;
+            text-align: center;
+            position: relative;
+        }
+        .search-container input {
+            padding: 12px 20px;
+            width: 80%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        .search-container input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(255, 107, 129, 0.2);
+        }
+        .categories {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .categories button {
+            padding: 12px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 25px;
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .categories button:hover {
+            background-color: #ff4c6b;
+            transform: translateY(-2px);
+        }
+        .categories button.active-category {
+            background-color: #ff4c6b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .featured-products {
+            margin: 20px;
+            padding: 20px;
+            background-color: var(--bg-white);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 10px;
+        }
+        .product-box {
+            background-color: #f0f8ff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .product-box h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .product-box p {
+            font-size: 14px;
+            color: #666;
+        }
+        .cart-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 28px;
+            color: var(--bg-white);
+            transition: transform 0.2s ease;
+        }
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        .cart-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background-color: var(--bg-white);
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 1000;
+            width: 250px;
+            padding: 10px;
+        }
+        .cart-dropdown h2 {
+            margin: 10px 0;
+            font-size: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+        .cart-dropdown .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-item button {
+            background-color: #ff4c4c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .cart-item button:hover {
+            background-color: #e63946;
+        }
+        .total-price {
+            padding: 10px 0;
+            font-weight: bold;
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 18px;
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            margin-top: 40px;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .payment-section {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        .payment-section label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 500;
+        }
+        .payment-section input, .payment-section select {
+            padding: 10px;
+            width: calc(100% - 22px);
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+        .payment-section input:focus, .payment-section select:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>DO IT !</h1>
+        <div class="cart-icon" onclick="toggleCart()">🛒 <span id="cart-count">Cart (0)</span></div>
+    </header>
+    <div class="search-container">
+        <input type="text" placeholder="Search products..." id="search-input">
+    </div>
+    <div class="categories">
+        <button onclick="showCategory('condoms')" class="active-category">Condoms</button>
+        <button onclick="showCategory('lubricants')">Lubricants</button>
+        <button onclick="showCategory('contraceptives')">Contraceptives</button>
+        <button onclick="showCategory('cart')">Cart</button>
+    </div>
+    <div class="featured-products">
+        <h2>Featured Products</h2>
+        <div id="condoms" class="tab-content active">
+            <h3>Condoms</h3>
+            <div class="product-grid">
+                <div class="product-box" data-name="Durex Ribbed" data-price="120.00">
+                    <h4>Durex Ribbed</h4>
+                    <img src="d8673501464a452b8fac883b10cb6740.avif" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Ribbed for extra pleasure.</p>
+                    <p>Price: GHS 120.00</p>
+                    <div class="product-details">
+                        <p>Durex Ribbed condoms enhance pleasure with textured ribs for stimulation.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Durex Thin Feel" data-price="130.00">
+                    <h4>Durex Thin Feel</h4>
+                    <img src="OIP (2).webp" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Ultra-thin for heightened sensitivity.</p>
+                    <p>Price: GHS 130.00</p>
+                    <div class="product-details">
+                        <p>Durex Thin Feel condoms provide a natural feel with ultra-thin material for</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Fiesta Extra Thin" data-price="110.00">
+                    <h4>Fiesta Extra Thin</h4>
+                    <img src="29251126_OTExLTgwMi0zY2NmOGY5YmJi.webp" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Extra thin for a natural feel.</p>
+                    <p>Price: GHS 110.00</p>
+                    <div class="product-details">
+                        <p>Fiesta Extra Thin condoms offer a natural feel with their ultra-thin design.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Skyn Non-Latex" data-price="150.00">
+                    <h4>Skyn Non-Latex</h4>
+                    <img src="SKYN-Original-Lubricated-Non-Latex-Condoms-24-Count_9f7ee378-cae8-4ea2-935a-018b4c568b71.e131f79577ffb2c717f8e53b3f3d262d.webp" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Ideal for latex allergies.</p>
+                    <p>Price: GHS 150.00</p>
+                    <div class="product-details">
+                        <p>Skyn Non-Latex condoms are made from polyisoprene, perfect for those with latex allergies.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="lubricants" class="tab-content">
+            <h3>Lubricants</h3>
+            <div class="product-grid">
+                <div class="product-box" data-name="Durex Play Cherry" data-price="80.00">
+                    <h4>Durex Play Cherry</h4>
+                    <img src="durex-cherry-lubricant-gel-flavoured___230828.webp" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Cherry flavored lubricant.</p>
+                    <p>Price: GHS 80.00</p>
+                    <div class="product-details">
+                        <p>Durex Play Cherry is a flavored lubricant that adds a fun twist to intimacy with a sweet cherry taste.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Babystart PRE-SEED" data-price="90.00">
+                    <h4>Babystart PRE-SEED</h4>
+                    <img src="b67762184127265.654be5d62bb70 (1).png" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Fertility-friendly lubricant.</p>
+                    <p>Price: GHS 90.00</p>
+                    <div class="product-details">
+                        <p>Babystart PRE-SEED is a fertility-friendly lubricant designed to support conception.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Optilube Jelly" data-price="70.00">
+                    <h4>Optilube Lubricating Jelly</h4>
+                    <img src="OPTILUBE0079___XL.jpg" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Long-lasting lubrication.</p>
+                    <p>Price: GHS 70.00</p>
+                    <div class="product-details">
+                        <p>Optilube Jelly provides long-lasting lubrication for comfortable intimacy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="contraceptives" class="tab-content">
+            <h3>Contraceptives</h3>
+            <div class="product-grid">
+                <div class="product-box" data-name="Secure Oral Contraceptive" data-price="50.00">
+                    <h4>Secure Oral Contraceptive</h4>
+                    <img src="OIP (3).webp" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Combined oral contraceptive pill.</p>
+                    <p>Price: GHS 50.00</p>
+                    <div class="product-details">
+                        <p>Secure Oral Contraceptive is a reliable birth control option for women.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="Postinor 2" data-price="45.00">
+                    <h4>Postinor 2</h4>
+                    <img src="postinor-2-1.png" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Emergency contraceptive pill.</p>
+                    <p>Price: GHS 45.00</p>
+                    <div class="product-details">
+                        <p>Postinor 2 is an emergency contraceptive pill to prevent pregnancy after unprotected intercourse.</p>
+                    </div>
+                </div>
+                <div class="product-box" data-name="EllaOne" data-price="60.00">
+                    <h4>EllaOne</h4>
+                    <img src="ellaOne_IMG_02_All-you-need-to-know-about-taking-ellaOne_1500x750-1300x9999.jpg" alt="Logo" style="height:120px; vertical-align: middle; margin-right: 50px;">
+                    <p>Emergency contraceptive pill.</p>
+                    <p>Price: GHS 60.00</p>
+                    <div class="product-details">
+                        <p>EllaOne is a highly effective emergency contraceptive pill for preventing pregnancy after unprotected intercourse.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="cart" class="tab-content">
+            <h3>Your Cart</h3>
+            <div id="cart-items"></div>
+            <div class="total-price" id="total-price">Total: GHS 0.00</div>
+            <div class="payment-section">
+                <label for="location">Delivery Location:</label>
+                <input type="text" id="location" placeholder="e.g., JJ Rawlings ave, Boundary Road 24">
+                <label for="payment-method">Payment Method:</label>
+        
+
+<div class="payment-options">
+    <button class="pay-btn momo" onclick="showMomoInput()">📱 Mobile Money</button>
+    <input type="tel" id="momo-number" placeholder="Enter Mobile Money Number" style="display:none; margin-top:10px; width:90%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+    <button id="momo-pay-btn" style="display:none; background:#ff6b81; color:#fff; border:none; border-radius:20px; padding:10px 24px; margin-top:10px; cursor:pointer;">Pay Now</button>
+    <button class="pay-btn card" onclick="showCardInput()">💳 Bank Card</button>
+    <input type="text" id="card-number" placeholder="Enter Bank Card Number" style="display:none; margin-top:10px; width:90%; padding:10px; border-radius:6px; border:1px solid #ccc;">
+    <button id="card-pay-btn" style="display:none; background:#6bb9ff; color:#fff; border:none; border-radius:20px; padding:10px 24px; margin-top:10px; cursor:pointer;">Pay Now</button>
+    <button class="pay-btn cash" onclick="saveCashOnDelivery()">🚚 Cash on Delivery</button>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // ...existing code...
+
+    // Mobile Money input logic
+    window.showMomoInput = function() {
+        document.getElementById('momo-number').style.display = 'block';
+        document.getElementById('momo-pay-btn').style.display = 'inline-block';
+        document.getElementById('card-number').style.display = 'none';
+        document.getElementById('card-pay-btn').style.display = 'none';
+    };
+
+    document.getElementById('momo-pay-btn').onclick = function() {
+        const momoNumber = document.getElementById('momo-number').value.trim();
+        if (!momoNumber.match(/^[0-9]{8,15}$/)) {
+            alert('Please enter a valid Mobile Money number.');
+            return;
+        }
+        payWithPaystack('momo', momoNumber);
+    };
+
+    // Bank Card input logic
+    window.showCardInput = function() {
+        document.getElementById('card-number').style.display = 'block';
+        document.getElementById('card-pay-btn').style.display = 'inline-block';
+        document.getElementById('momo-number').style.display = 'none';
+        document.getElementById('momo-pay-btn').style.display = 'none';
+    };
+
+    document.getElementById('card-pay-btn').onclick = function() {
+        const cardNumber = document.getElementById('card-number').value.trim();
+        if (!cardNumber.match(/^[0-9]{12,19}$/)) {
+            alert('Please enter a valid Bank Card number.');
+            return;
+        }
+        payWithPaystack('card', cardNumber);
+    };
+
+    // ...existing code...
+});
+
+// Example payWithPaystack function (update as needed)
+function payWithPaystack(method, number) {
+    if (method === 'momo') {
+        alert('Processing Mobile Money payment for number: ' + number);
+        // Add your payment integration here
+    } else if (method === 'card') {
+        alert('Processing Card payment for card number: ' + number);
+        // Add your card payment logic here
+    }
+}
+</script>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>All products are medically approved and delivered in discreet packaging.</p>
+        <p>Share | Refresh</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const totalPriceContainer = document.getElementById('total-price');
+            const searchInput = document.getElementById('search-input');
+            const categories = document.querySelectorAll('.categories button');
+            const cartDropdown = document.getElementById('cart-dropdown');
+            let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+            const updateCart = () => {
+                if (cartItems.length === 0) {
+                    cartItemsContainer.innerHTML = '<p>Your cart is empty.</p>';
+                } else {
+                    cartItemsContainer.innerHTML = cartItems.map((item, index) =>
+                        `<div class="cart-item">
+                            <span><strong>${item.name}</strong> - GHS ${item.price.toFixed(2)}</span>
+                            <button onclick="removeItem(${index})">❌</button>
+                        </div>`
+                    ).join('');
+                }
+                const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+                totalPriceContainer.innerText = `Total: GHS ${total.toFixed(2)}`;
+                cartCount.innerText = `Cart (${cartItems.length})`;
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            };
+
+            document.querySelectorAll('.product-box').forEach(box => {
+                box.addEventListener('click', () => {
+                    const itemName = box.getAttribute('data-name');
+                    const itemPrice = parseFloat(box.getAttribute('data-price'));
+                    cartItems.push({ name: itemName, price: itemPrice });
+                    updateCart();
+                });
+            });
+
+            window.removeItem = (index) => {
+                cartItems.splice(index, 1);
+                updateCart();
+            };
+
+            window.showCategory = (category) => {
+                document.querySelectorAll('.tab-content').forEach(tab => {
+                    tab.classList.remove('active');
+                });
+                document.getElementById(category).classList.add('active');
+            };
+
+            categories.forEach(button => {
+                button.addEventListener('click', () => {
+                    categories.forEach(btn => btn.classList.remove('active-category'));
+                    button.classList.add('active-category');
+                    showCategory(button.getAttribute('onclick').replace("showCategory('", "").replace("')", ""));
+                });
+            });
+
+            searchInput.addEventListener('input', () => {
+                const searchTerm = searchInput.value.toLowerCase();
+                const allProducts = document.querySelectorAll('.product-box');
+                allProducts.forEach(product => {
+                    const productName = product.getAttribute('data-name').toLowerCase();
+                    const productDescription = product.querySelector('p').innerText.toLowerCase();
+                    if (productName.includes(searchTerm) || productDescription.includes(searchTerm)) {
+                        product.style.display = 'block';
+                    } else {
+                        product.style.display = 'none';
+                    }
+                });
+            });
+
+            window.toggleCart = () => {
+                cartDropdown.style.display = cartDropdown.style.display === 'block' ? 'none' : 'block';
+            };
+
+            window.onclick = function(event) {
+                if (!event.target.closest('.cart-icon') && !event.target.closest('.cart-dropdown')) {
+                    cartDropdown.style.display = 'none';
+                }
+            };
+
+            updateCart();
+        });
+    </script>
+</body>
+</html>
